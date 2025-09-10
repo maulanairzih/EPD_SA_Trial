@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Detail - Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #91ff00 0%, #ffc08c 100%);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .user-info {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .user-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .scores-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .score-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .score-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .main-score {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .sub-scores {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .sub-score {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .sub-score-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .sub-score-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .content-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .content-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .transcript {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            line-height: 1.6;
+            font-style: italic;
+            color: #333;
+        }
+        
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .feedback-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feedback-card h4 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .feedback-list {
+            list-style-type: none;
+            padding-left: 0;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .feedback-list li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+            display: flex;
+        }
+        
+        .feedback-list li::before {
+            content: '🔹';
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .no-feedback {
+            color: #888;
+            font-style: italic;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>📊 Assessment Detail</h1>
+            <a href="/admin" class="back-btn">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="user-info">
+            <h2 style="color: #333; margin-bottom: 20px;">User Information</h2>
+            <div class="user-details">
+                <div class="detail-item">
+                    <div class="detail-label">Name</div>
+                    <div class="detail-value">{{ assessment.name }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">NIK</div>
+                    <div class="detail-value">{{ assessment.nik }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Assessment Date</div>
+                    <div class="detail-value">{{ assessment.assessment_date.strftime('%Y-%m-%d %H:%M') if assessment.assessment_date else 'N/A' }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">User ID</div>
+                    <div class="detail-value" style="font-size: 0.9em;">{{ assessment.user_id }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scores-grid">
+            <div class="score-card">
+                <h3>Overall Score (Speechace)</h3>
+                <div class="main-score">{{ assessment.overall_score|round if assessment.overall_score is not none else 0 }}</div>
+                <div style="color: #666;">out of 100</div>
+            </div>
+            
+            <div class="score-card">
+                <h3>Detailed Scores</h3>
+                <div class="sub-scores">
+                    <div class="sub-score">
+                        <div class="sub-score-value">{{ assessment.pronunciation_score|round if assessment.pronunciation_score is not none else 0 }}</div>
+                        <div class="sub-score-label">Pronunciation</div>
+                    </div>
+                    <div class="sub-score">
+                        <div class="sub-score-value">{{ assessment.fluency_score|round if assessment.fluency_score is not none else 0 }}</div>
+                        <div class="sub-score-label">Fluency</div>
+                    </div>
+                    <div class="sub-score">
+                        <div class="sub-score-value">{{ assessment.grammar_score|round if assessment.grammar_score is not none else 0 }}</div>
+                        <div class="sub-score-label">Grammar</div>
+                    </div>
+                    <div class="sub-score">
+                        <div class="sub-score-value">{{ assessment.vocabulary_score|round if assessment.vocabulary_score is not none else 0 }}</div>
+                        <div class="sub-score-label">Vocabulary</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        {% if raw_response and raw_response.speech_score %}
+            {% set speech_score = raw_response.speech_score %}
+            <div class="content-section">
+                <h3>Detailed Feedback</h3>
+                <div class="feedback-grid">
+                    <div class="feedback-card">
+                        <h4>Pronunciation</h4>
+                        <ul class="feedback-list">
+                            {% if speech_score.word_score_list %}
+                                <li>Lowest scoring words:</li>
+                                {% for word in speech_score.word_score_list | sort(attribute='quality_score') | slice(5) %}
+                                    <li><strong>{{ word.word }}</strong> (Score: {{ word.quality_score }})</li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="no-feedback">No specific word feedback provided.</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                    <div class="feedback-card">
+                        <h4>Fluency</h4>
+                        {% set fluency_metrics = speech_score.fluency.overall_metrics if speech_score.fluency else None %}
+                        <ul class="feedback-list">
+                            {% if fluency_metrics %}
+                                <li>Speaking Rate: <strong>{{ fluency_metrics.word_correct_per_minute | round(1) }}</strong> words/minute.</li>
+                                <li>Total Pauses: <strong>{{ fluency_metrics.all_pause_count }}</strong> times.</li>
+                                <li>Total Pause Duration: <strong>{{ fluency_metrics.all_pause_duration | round(2) }}s</strong>.</li>
+                            {% else %}
+                                <li class="no-feedback">No specific fluency feedback provided.</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                    
+                    <div class="feedback-card">
+                        <h4>Issues Detected by API</h4>
+                        <ul class="feedback-list">
+                            {% if speech_score.score_issue_list %}
+                                {% for issue in speech_score.score_issue_list %}
+                                    <li>{{ issue.detail_message }}</li>
+                                {% endfor %}
+                            {% else %}
+                                <li class="no-feedback">No issues detected.</li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="content-section">
+            <h3>What the User Said (Transcript)</h3>
+            <div class="transcript">
+                "{{ assessment.predicted_text if assessment.predicted_text else 'No transcript available' }}"
+            </div>
+        </div>
+    </div>
+</body>
+</html>

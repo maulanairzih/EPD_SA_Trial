@@ -1,0 +1,6 @@
+Flask
+requests
+python-dotenv
+gunicorn
+Flask-SQLAlchemy
+psycopg2-binary
